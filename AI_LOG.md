@@ -34,3 +34,11 @@
 * **Rezultat propus de AI:** Configurație inițială de securitate și structură generică pentru entitatea `User`.
 * **Erori / Neconcordanțe identificate:** Entitatea `User` existentă în proiect includea deja câmpul suplimentar `phone` și valoarea implicită `"CLIENT"` pentru `role`.
 * **Corecție aplicată de student:** Endpoint-ul `/api/auth/register` a fost adaptat pentru a prelua și salva inclusiv câmpul `phone`, iar regulile din `SecurityConfig` au fost validate prin scenarii de test dedicate în `requests.http` (verificând codurile `401 Unauthorized`, `403 Forbidden` și `201 Created`).
+
+## Etapa 4: Indecși, EXPLAIN ANALYZE și Load Testing
+* **Data:** 5 Decembrie 2026
+* **Asistent utilizat:** Gemini
+* **Prompt principal:** Generare volum de date de test, măsurare planuri de execuție `EXPLAIN ANALYZE` înainte/după indecși și implementare test de încărcare concurentă în Java.
+* **Rezultat propus de AI:** Script SQL pentru populare cu `generate_series`, indecși compoziți și clasă de test `ApiLoadTest` plasată inițial în `src/test`.
+* **Erori / Neconcordanțe identificate:** Rularea clasei din `src/test` a generat eroare de compilare în fișierul implicit `Bd2TicketBookingApplicationTests.java` din cauza lipsei dependenței JUnit în `pom.xml`.
+* **Corecție aplicată de student:** S-a eliminat clasa de test neutilizată și s-a mutat `ApiLoadTest` în `src/main/java/ro/ugal/ticketbooking`, obținând 1000/1000 cereri reușite (234.25 RPS).

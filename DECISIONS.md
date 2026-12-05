@@ -37,3 +37,10 @@
 * **Context:** Pentru Etapa 3 este necesară securizarea API-ului, stocarea sigură a parolelor și delimitarea strictă a operațiilor pe cel puțin 3 roluri (`CLIENT`, `ORGANIZER`, `ADMIN`).
 * **Decizie:** S-a integrat **Spring Security** cu `BCryptPasswordEncoder` pentru hashing-ul parolelor în PostgreSQL (`users.password_hash`) și configurarea regulilor de acces la nivel de endpoint HTTP în `SecurityConfig`.
 * **Justificare:** BCrypt protejează credențialele împotriva atacurilor de tip brute-force și rainbow tables, iar autorizarea declarativă pe rute asigură izolarea operațiilor administrative de utilizatorii obișnuiți.
+
+## ADR 05: Optimizarea interogărilor prin indecși compoziți (B-Tree)
+* **Data:** 5 Decembrie 2026
+* **Status:** Acceptat
+* **Context:** La un volum de 100.000+ evenimente și 200.000+ bilete, căutările combinate și agregările declanșau `Seq Scan` costisitor în PostgreSQL.
+* **Decizie:** Crearea indecșilor compoziți `idx_events_venue_status_genre_date` și `idx_tickets_booking_used` (salvați în `sql/indexes.sql`), respectând ordinea coloanelor de egalitate urmate de coloana de sortare (`ORDER BY event_date`).
+* **Justificare:** Reducerea timpului de execuție măsurată prin `EXPLAIN ANALYZE` de la `16.593 ms` la `0.112 ms` pentru catalogul de evenimente și de la `155.532 ms` la `19.141 ms` pentru verificarea biletelor.

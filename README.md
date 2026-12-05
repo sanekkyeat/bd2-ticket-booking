@@ -128,3 +128,24 @@ Sistemul utilizează **Spring Security** cu autentificare **HTTP Basic** și cri
     * Verificare și validare bilete la intrare (`/api/tickets/verify/**`, `/api/tickets/validate/**`).
 4. **ADMIN (`ROLE_ADMIN`):**
     * Control complet asupra nomenclatorului de săli (`/api/venues/**`) și acces deplin la toate resursele platformei.
+
+## 7. Optimizarea Performanței și Load Testing (Etapa 4)
+
+Pentru validarea performanței la volum mare de date, tabelele `events` și `tickets` au fost populate cu **100.000 de evenimente** și **200.000 de bilete** utilizând `generate_series`.
+
+### 7.1 Analiza Indecșilor (`EXPLAIN ANALYZE`)
+Au fost definiți indecși compoziți în `sql/indexes.sql`:
+* `idx_events_venue_status_genre_date` pe `(venue_id, status, genre, event_date)`
+* `idx_tickets_booking_used` pe `(booking_id, is_used)`
+
+| Interogare analizată | Fără index (`Seq Scan`) | Cu index (`Index Scan`) | Îmbunătățire |
+| :--- | :--- | :--- | :--- |
+| Filtrare evenimente (`venue_id`, `status`, `genre` + sortare `event_date`) | `16.593 ms` | `0.112 ms` | **~148x mai rapid** |
+| Agregare bilete neutilizate (`booking_id`, `is_used`) | `155.532 ms` | `19.141 ms` | **~8.1x mai rapid** |
+
+### 7.2 Rezultate Load Testing (`ApiLoadTest`)
+Testul de încărcare a rulat **1.000 de cereri HTTP GET concurente** pe **20 de thread-uri** către endpoint-ul `/api/venues`:
+* **Cereri trimise / reușite (`200 OK`):** 1000 / 1000 (`0%` erori)
+* **Timp total de execuție:** `4269 ms`
+* **Throughput:** `234.25 cereri/secundă (RPS)`
+* **Latență medie (Avg):** `84.17 ms` (Max: `2988 ms` la încălzirea pool-ului HikariCP)
