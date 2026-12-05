@@ -205,3 +205,7 @@ Content-Type: application/json
   "totalAmount": 300.00,
   "status": "CONFIRMED"
 }
+
+### 6.1 [RAPOARTE] Export raport rezervari in format CSV (Excel)
+GET http://localhost:8080/api/reports/bookings.csv
+Authorization: Basic admin@ugal.ro password123

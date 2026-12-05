@@ -149,3 +149,7 @@ Testul de încărcare a rulat **1.000 de cereri HTTP GET concurente** pe **20 de
 * **Timp total de execuție:** `4269 ms`
 * **Throughput:** `234.25 cereri/secundă (RPS)`
 * **Latență medie (Avg):** `84.17 ms` (Max: `2988 ms` la încălzirea pool-ului HikariCP)
+
+## 8. Generarea Rapoartelor (Etapa 5)
+
+Aplicația permite exportul datelor financiare și al rezervărilor în format **CSV (compatibil Microsoft Excel)** prin endpoint-ul securizat `GET /api/reports/bookings.csv` (accesibil rolurilor `ORGANIZER` și `ADMIN`). Fișierul generat (`raport_rezervari.csv`) include antetul UTF-8 BOM pentru afișarea corectă a caracterelor speciale și agregă toate tranzacțiile din tabela `bookings`.
