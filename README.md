@@ -111,3 +111,20 @@ Sistemul include următoarele pagini web principale pentru interacțiunea cu uti
 * **Operații CRUD invocate:**
     * **Read:** `GET /api/tickets/verify/{ticketCode}`.
     * **Update:** `PUT /api/tickets/validate/{ticketCode}` (marcare `is_used = true`).
+
+## 6. Autentificare și Controlul Accesului pe Roluri (Etapa 3)
+
+Sistemul utilizează **Spring Security** cu autentificare **HTTP Basic** și criptarea parolelor folosind algoritmul **BCrypt** (`BCryptPasswordEncoder`).
+
+### Rolurile definite în sistem:
+1. **Public (Neautentificat):**
+    * Înregistrare cont nou (`POST /api/auth/register`).
+    * Vizualizare evenimente, săli și categorii de bilete (`GET /api/events`, `GET /api/venues`, `GET /api/categories`).
+2. **CLIENT (`ROLE_CLIENT`):**
+    * Creare și anulare rezervări proprii (`/api/bookings/**`).
+    * Vizualizare bilete achiziționate (`GET /api/tickets/**`).
+3. **ORGANIZER (`ROLE_ORGANIZER`):**
+    * Creare, editare și ștergere evenimente și categorii tarifare (`/api/events/**`, `/api/categories/**`).
+    * Verificare și validare bilete la intrare (`/api/tickets/verify/**`, `/api/tickets/validate/**`).
+4. **ADMIN (`ROLE_ADMIN`):**
+    * Control complet asupra nomenclatorului de săli (`/api/venues/**`) și acces deplin la toate resursele platformei.

@@ -26,3 +26,11 @@
     2. Eroare Hibernate SchemaManagementException (`wrong column type: found serial/integer, expecting bigint`) pe coloana `id` din `venues` și `events`.
     3. Eroare lipsă coloană `description` în tabela `events` (schema conținea `artist` și `genre`).
 * **Corecție aplicată de student:** Mediul de import Maven a fost setat pe JDK 21 (Temurin), câmpurile de cheie primară au fost corectate la `Integer`, iar entitatea `Event` a fost aliniată cu definițiile `artist` și `genre` din `schema.sql`. Toate endpoint-urile CRUD au fost verificate cu succes prin răspunsuri JSON valide.
+
+## Etapa 3: Autentificare și autorizare pe roluri
+* **Data:** 4 Decembrie 2026
+* **Asistent utilizat:** Gemini
+* **Prompt principal:** Configurare Spring Security, `UserDetailsService`, criptare BCrypt, endpoint de înregistrare și testare permisiuni pentru 3 roluri (`CLIENT`, `ORGANIZER`, `ADMIN`).
+* **Rezultat propus de AI:** Configurație inițială de securitate și structură generică pentru entitatea `User`.
+* **Erori / Neconcordanțe identificate:** Entitatea `User` existentă în proiect includea deja câmpul suplimentar `phone` și valoarea implicită `"CLIENT"` pentru `role`.
+* **Corecție aplicată de student:** Endpoint-ul `/api/auth/register` a fost adaptat pentru a prelua și salva inclusiv câmpul `phone`, iar regulile din `SecurityConfig` au fost validate prin scenarii de test dedicate în `requests.http` (verificând codurile `401 Unauthorized`, `403 Forbidden` și `201 Created`).

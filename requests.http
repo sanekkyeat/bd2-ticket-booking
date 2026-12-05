@@ -108,3 +108,100 @@ GET http://localhost:8080/api/tickets
 
 ### 4.5 [TICKETS] Valideaza biletul la intrare (UUID scan)
 PUT http://localhost:8080/api/tickets/validate/b19d44e5-8f6a-4b96-9812-7935f1a92e11
+
+### 5.1 [AUTH] Inregistrare CLIENT
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Ion Popescu",
+  "email": "client@ugal.ro",
+  "password": "password123",
+  "phone": "0740111222",
+  "role": "CLIENT"
+}
+
+### 5.2 [AUTH] Inregistrare ORGANIZER
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Live Nation Romania",
+  "email": "organizer@ugal.ro",
+  "password": "password123",
+  "phone": "0740333444",
+  "role": "ORGANIZER"
+}
+
+### 5.3 [AUTH] Inregistrare ADMIN
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Administrator Sistem",
+  "email": "admin@ugal.ro",
+  "password": "password123",
+  "phone": "0740555666",
+  "role": "ADMIN"
+}
+
+### 5.4 [SECURITY TEST] Fara autentificare -> 401 Unauthorized
+POST http://localhost:8080/api/venues
+Content-Type: application/json
+
+{
+  "name": "Test Fara Cont",
+  "city": "Galati",
+  "address": "Str. Domneasca",
+  "totalCapacity": 500
+}
+
+### 5.5 [SECURITY TEST] CLIENT incearca sa creeze o sala -> 403 Forbidden
+POST http://localhost:8080/api/venues
+Authorization: Basic client@ugal.ro password123
+Content-Type: application/json
+
+{
+  "name": "Sala Interzisa",
+  "city": "Galati",
+  "address": "Str. Brailei",
+  "totalCapacity": 1000
+}
+
+### 5.6 [SECURITY TEST] ADMIN creeaza o sala -> 201 Created
+POST http://localhost:8080/api/venues
+Authorization: Basic admin@ugal.ro password123
+Content-Type: application/json
+
+{
+  "name": "Sala Polivalenta Galati",
+  "city": "Galati",
+  "address": "Str. Stadionului 1",
+  "totalCapacity": 5000
+}
+
+### 5.7 [SECURITY TEST] ORGANIZER creeaza un concert -> 201 Created
+POST http://localhost:8080/api/events
+Authorization: Basic organizer@ugal.ro password123
+Content-Type: application/json
+
+{
+  "title": "Galati Rock Fest",
+  "artist": "Phoenix",
+  "genre": "Rock",
+  "eventDate": "2027-07-10T20:00:00+03:00",
+  "venueId": 1,
+  "organizerId": 3,
+  "status": "SCHEDULED"
+}
+
+### 5.8 [SECURITY TEST] CLIENT face o rezervare -> 201 Created
+POST http://localhost:8080/api/bookings
+Authorization: Basic client@ugal.ro password123
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "totalAmount": 300.00,
+  "status": "CONFIRMED"
+}

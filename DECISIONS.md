@@ -30,3 +30,10 @@
     2. `repository`: Utilizarea interfețelor `JpaRepository` pentru generarea automată a instrucțiunilor SQL de citire, filtrare și manipulare a datelor.
     3. `controller`: Expunerea punctelor de acces RESTful (`/api/venues`, `/api/events`, `/api/categories`, `/api/bookings`, `/api/tickets`) cu coduri HTTP standard (`200 OK`, `201 CREATED`, `404 NOT FOUND`, `204 NO CONTENT`).
 * **Justificare:** Structura oferă o mentenanță simplă, suport facil pentru adăugarea stratului de securitate (Etapa 3) și teste automate.
+
+## ADR 04: Implementarea autentificării și autorizării pe bază de roluri (RBAC)
+* **Data:** 4 Decembrie 2026
+* **Status:** Acceptat
+* **Context:** Pentru Etapa 3 este necesară securizarea API-ului, stocarea sigură a parolelor și delimitarea strictă a operațiilor pe cel puțin 3 roluri (`CLIENT`, `ORGANIZER`, `ADMIN`).
+* **Decizie:** S-a integrat **Spring Security** cu `BCryptPasswordEncoder` pentru hashing-ul parolelor în PostgreSQL (`users.password_hash`) și configurarea regulilor de acces la nivel de endpoint HTTP în `SecurityConfig`.
+* **Justificare:** BCrypt protejează credențialele împotriva atacurilor de tip brute-force și rainbow tables, iar autorizarea declarativă pe rute asigură izolarea operațiilor administrative de utilizatorii obișnuiți.
